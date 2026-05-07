@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Electronics Learning Pro</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding-bottom:40px;
+}
+
+/* HEADER */
+header{
+text-align:center;
+padding:25px;
+background:linear-gradient(90deg,#06b6d4,#2563eb);
+}
+
+header h1{
+font-size:32px;
+}
+
+header p{
+font-size:14px;
+margin-top:5px;
+color:#e2e8f0;
+}
+
+/* MENU */
+.menu{
+display:flex;
+gap:10px;
+overflow-x:auto;
+padding:12px;
+background:#111827;
+}
+
+.menu button{
+background:#1e293b;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:12px;
+white-space:nowrap;
+cursor:pointer;
+}
+
+/* SEARCH */
+.search-box{
+padding:15px;
+}
+
+#search{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+font-size:16px;
+background:#1e293b;
+color:white;
+outline:none;
+}
+
+/* LESSON */
+.lesson-box{
+margin:15px;
+padding:18px;
+background:#1e293b;
+border-radius:15px;
+line-height:1.6;
+}
+
+/* GRID */
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+padding:15px;
+}
+
+/* CARD */
+.card{
+background:#1e293b;
+padding:18px;
+border-radius:18px;
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.icon{
+font-size:50px;
+margin-bottom:10px;
+}
+
+.card h2{
+margin-bottom:8px;
+}
+
+.card p{
+font-size:13px;
+color:#cbd5e1;
+margin-bottom:10px;
+}
+
+.card button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,#06b6d4,#2563eb);
+color:white;
+cursor:pointer;
+}
+
+/* QUIZ */
+.quiz{
+margin:15px;
+padding:18px;
+background:#1e293b;
+border-radius:15px;
+}
+
+.quiz button{
+width:100%;
+margin-top:8px;
+padding:10px;
+border:none;
+border-radius:10px;
+background:#334155;
+color:white;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+margin-top:25px;
+color:#94a3b8;
+font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⚡ Electronics Learning Pro</h1>
+<p>Full Beginner to Pro Electronics Guide</p>
+</header>
+
+<!-- MENU -->
+<div class="menu">
+<button onclick="showLesson('resistor')">🔌 Resistor</button>
+<button onclick="showLesson('led')">💡 LED</button>
+<button onclick="showLesson('capacitor')">⚡ Capacitor</button>
+<button onclick="showLesson('inductor')">🔁 Inductor</button>
+<button onclick="showLesson('transistor')">🧠 Transistor</button>
+<button onclick="showLesson('diode')">📡 Diode</button>
+<button onclick="showLesson('battery')">🔋 Battery</button>
+<button onclick="showLesson('relay')">⚙️ Relay</button>
+<button onclick="showLesson('arduino')">📶 Arduino</button>
+<button onclick="showLesson('esp8266')">🌐 ESP8266</button>
+<button onclick="showLesson('ohmslaw')">📘 Ohms Law</button>
+<button onclick="showLesson('kirchhoff')">📗 Kirchhoffs Law</button>
+</div>
+
+<!-- SEARCH -->
+<div class="search-box">
+<input type="text" id="search" placeholder="Search topics...">
+</div>
+
+<!-- LESSON -->
+<div class="lesson-box">
+<h2>📘 Lesson Panel</h2>
+<p id="lessonText">Select any component to start learning.</p>
+</div>
+
+<!-- CARDS -->
+<div class="container">
+
+<div class="card">
+<div class="icon">🔌</div>
+<h2>Resistor</h2>
+<p>Controls current flow.</p>
+<button onclick="showLesson('resistor')">Learn More</button>
+</div>
+
+<div class="card">
+<div class="icon">💡</div>
+<h2>LED</h2>
+<p>Light emitting component.</p>
+<button onclick="showLesson('led')">Learn More</button>
+</div>
+
+<div class="card">
+<div class="icon">⚡</div>
+<h2>Capacitor</h2>
+<p>Stores electrical energy.</p>
+<button onclick="showLesson('capacitor')">Learn More</button>
+</div>
+
+<div class="card">
+<div class="icon">🔁</div>
+<h2>Inductor</h2>
+<p>Stores energy in magnetic field.</p>
+<button onclick="showLesson('inductor')">Learn More</button>
+</div>
+
+<div class="card">
+<div class="icon">🧠</div>
+<h2>Transistor</h2>
+<p>Switch + amplifier.</p>
+<button onclick="showLesson('transistor')">Learn More</button>
+</div>
+
+<div class="card">
+<div class="icon">📡</div>
+<h2>Diode</h2>
+<p>One direction current flow.</p>
+<button onclick="showLesson('diode')">Learn More</button>
+</div>
+
+<div class="card">
+<div class="icon">🔋</div>
+<h2>Battery</h2>
+<p>Power source.</p>
+<button onclick="showLesson('battery')">Learn More</button>
+</div>
+
+<div class="card">
+<div class="icon">⚙️</div>
+<h2>Relay</h2>
+<p>Electromagnetic switch.</p>
+<button onclick="showLesson('relay')">Learn More</button>
+</div>
+
+<div class="card">
+<div class="icon">📶</div>
+<h2>Arduino</h2>
+<p>Microcontroller board.</p>
+<button onclick="showLesson('arduino')">Learn More</button>
+</div>
+
+<div class="card">
+<div class="icon">🌐</div>
+<h2>ESP8266</h2>
+<p>WiFi IoT module.</p>
+<button onclick="showLesson('esp8266')">Learn More</button>
+</div>
+
+<div class="card">
+<div class="icon">📘</div>
+<h2>Ohms Law</h2>
+<p>V = I × R</p>
+<button onclick="showLesson('ohmslaw')">Learn More</button>
+</div>
+
+<div class="card">
+<div class="icon">📗</div>
+<h2>Kirchhoffs Law</h2>
+<p>Circuit laws.</p>
+<button onclick="showLesson('kirchhoff')">Learn More</button>
+</div>
+
+</div>
+
+<!-- QUIZ -->
+<div class="quiz">
+<h2>🧠 Quiz</h2>
+<p>Which component stores electrical energy?</p>
+
+<button onclick="checkAnswer('wrong')">Resistor</button>
+<button onclick="checkAnswer('correct')">Capacitor</button>
+<button onclick="checkAnswer('wrong')">LED</button>
+
+<h3 id="result"></h3>
+</div>
+
+<footer>
+⚡ Electronics Learning Pro
+</footer>
+
+<script>
+
+/* FULL LESSONS (DETAILED) */
+function showLesson(topic){
+
+let text=document.getElementById("lessonText");
+
+if(topic=="resistor"){
+text.innerHTML=`
+<b>🔌 Resistor</b><br><br>
+A resistor is an electronic component that opposes the flow of electric current.<br><br>
+<b>Use:</b> Protects components by limiting current.<br>
+<b>Unit:</b> Ohm (Ω)<br>
+<b>Example:</b> Used in LED circuits to prevent burning.
+`;
+}
+
+else if(topic=="led"){
+text.innerHTML=`
+<b>💡 LED</b><br><br>
+LED (Light Emitting Diode) converts electrical energy into light.<br><br>
+<b>Use:</b> Indicators, screens, lighting.<br>
+<b>Feature:</b> Works only in forward bias.<br>
+<b>Example:</b> Mobile flashlight, TV display.
+`;
+}
+
+else if(topic=="capacitor"){
+text.innerHTML=`
+<b>⚡ Capacitor</b><br><br>
+A capacitor stores electrical energy in an electric field.<br><br>
+<b>Use:</b> Filtering, energy storage, timing circuits.<br>
+<b>Example:</b> Used in power supplies and speakers.
+`;
+}
+
+else if(topic=="inductor"){
+text.innerHTML=`
+<b>🔁 Inductor</b><br><br>
+An inductor stores energy in a magnetic field when current flows.<br><br>
+<b>Use:</b> Filters, transformers, motors.<br>
+<b>Example:</b> Power supplies and wireless charging.
+`;
+}
+
+else if(topic=="transistor"){
+text.innerHTML=`
+<b>🧠 Transistor</b><br><br>
+A transistor is a semiconductor device used as a switch or amplifier.<br><br>
+<b>Use:</b> Computers, amplifiers, logic circuits.<br>
+<b>Example:</b> CPU contains billions of transistors.
+`;
+}
+
+else if(topic=="diode"){
+text.innerHTML=`
+<b>📡 Diode</b><br><br>
+A diode allows current to flow in only one direction.<br><br>
+<b>Use:</b> Rectifiers, protection circuits.<br>
+<b>Example:</b> AC to DC conversion.
+`;
+}
+
+else if(topic=="battery"){
+text.innerHTML=`
+<b>🔋 Battery</b><br><br>
+A battery converts chemical energy into electrical energy.<br><br>
+<b>Use:</b> Power supply for devices.<br>
+<b>Example:</b> Mobile phones, remotes.
+`;
+}
+
+else if(topic=="relay"){
+text.innerHTML=`
+<b>⚙️ Relay</b><br><br>
+A relay is an electrically controlled switch.<br><br>
+<b>Use:</b> Control high power circuits using low power signal.<br>
+<b>Example:</b> Home automation.
+`;
+}
+
+else if(topic=="arduino"){
+text.innerHTML=`
+<b>📶 Arduino</b><br><br>
+Arduino is an open-source microcontroller board.<br><br>
+<b>Use:</b> Robotics, IoT, automation projects.<br>
+<b>Example:</b> Smart door, sensors.
+`;
+}
+
+else if(topic=="esp8266"){
+text.innerHTML=`
+<b>🌐 ESP8266</b><br><br>
+A WiFi module used for IoT projects.<br><br>
+<b>Use:</b> Smart devices, remote control systems.<br>
+<b>Example:</b> Smart home systems.
+`;
+}
+
+else if(topic=="ohmslaw"){
+text.innerHTML=`
+<b>📘 Ohms Law</b><br><br>
+Voltage = Current × Resistance<br><br>
+<b>Meaning:</b> Explains relationship between V, I, R.<br>
+<b>Use:</b> Circuit design and analysis.
+`;
+}
+
+else if(topic=="kirchhoff"){
+text.innerHTML=`
+<b>📗 Kirchhoffs Law</b><br><br>
+Used to analyze current and voltage in circuits.<br><br>
+<b>Use:</b> Complex circuit solving.<br>
+<b>Concept:</b> Current and voltage conservation.
+`;
+}
+
+}
+
+/* QUIZ */
+function checkAnswer(ans){
+
+let result=document.getElementById("result");
+
+result.innerHTML = (ans=="correct")
+? "✅ Correct!"
+: "❌ Wrong!";
+}
+
+</script>
+
+</body>
+</html>
